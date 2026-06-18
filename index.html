@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BarberVision 发型参考台</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="topbar" aria-label="主导航">
+        <div class="brand">
+          <span class="brand-mark">BV</span>
+          <span>BarberVision</span>
+        </div>
+        <a class="nav-action" href="#generator">开始咨询</a>
+      </nav>
+
+      <section class="hero-content" aria-labelledby="hero-title">
+        <p class="eyebrow">店内发型选择参考系统</p>
+        <h1 id="hero-title">新客进店，先看到适合自己的发型效果</h1>
+        <p class="hero-copy">
+          上传现场拍摄照片，选择或让系统推荐发型，再结合发量、发质、脸型与日常打理习惯，生成可给客人确认的换发参考。
+        </p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#generator">上传照片</a>
+          <a class="secondary-button" href="#styles">查看发型库</a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <section class="workflow-band" aria-label="咨询流程">
+        <div class="workflow">
+          <div>
+            <span class="step-number">01</span>
+            <h2>拍摄上传</h2>
+            <p>支持正面、侧面、后侧三角度，也可以先用单张照片快速沟通。</p>
+          </div>
+          <div>
+            <span class="step-number">02</span>
+            <h2>输入发质参数</h2>
+            <p>记录发量、发质、卷曲度、脸型和打理时间，减少推荐偏差。</p>
+          </div>
+          <div>
+            <span class="step-number">03</span>
+            <h2>生成参考图</h2>
+            <p>输出对比预览和理发师执行提示，方便客人现场确认方向。</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="generator" class="app-shell" aria-label="发型生成器">
+        <aside class="panel upload-panel">
+          <div class="section-heading">
+            <p class="eyebrow">Input</p>
+            <h2>客户照片</h2>
+          </div>
+
+          <div class="upload-grid">
+            <label class="upload-tile">
+              <input type="file" accept="image/*,.heic,.heif" data-angle="front" />
+              <span class="upload-icon">+</span>
+              <strong>正面</strong>
+              <small>推荐必拍</small>
+              <img alt="" data-preview="front" />
+            </label>
+            <label class="upload-tile">
+              <input type="file" accept="image/*,.heic,.heif" data-angle="side" />
+              <span class="upload-icon">+</span>
+              <strong>侧面</strong>
+              <small>层次与长度</small>
+              <img alt="" data-preview="side" />
+            </label>
+            <label class="upload-tile">
+              <input type="file" accept="image/*,.heic,.heif" data-angle="back" />
+              <span class="upload-icon">+</span>
+              <strong>后侧</strong>
+              <small>后脑与发际</small>
+              <img alt="" data-preview="back" />
+            </label>
+          </div>
+
+          <div class="field-group">
+            <label for="hair-density">发量</label>
+            <select id="hair-density">
+              <option>中等</option>
+              <option>偏少</option>
+              <option>偏多</option>
+              <option>顶部稀疏</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="hair-texture">发质</label>
+            <select id="hair-texture">
+              <option>自然直发</option>
+              <option>细软塌</option>
+              <option>粗硬炸</option>
+              <option>自然卷</option>
+              <option>轻微沙发</option>
+            </select>
+          </div>
+          <div class="field-row">
+            <div class="field-group">
+              <label for="face-shape">脸型</label>
+              <select id="face-shape">
+                <option>椭圆脸</option>
+                <option>圆脸</option>
+                <option>方脸</option>
+                <option>长脸</option>
+                <option>菱形脸</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="care-time">每日打理</label>
+              <select id="care-time">
+                <option>3 分钟内</option>
+                <option>5-10 分钟</option>
+                <option>愿意造型</option>
+              </select>
+            </div>
+          </div>
+          <div class="field-group">
+            <label for="notes">补充要求</label>
+            <textarea id="notes" rows="3" placeholder="例如：想显年轻、保留刘海、不要太短、适合上班"></textarea>
+          </div>
+        </aside>
+
+        <section class="workspace">
+          <div class="workspace-header">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2>发型方案生成</h2>
+            </div>
+            <button id="recommend-button" class="ghost-button" type="button">系统推荐</button>
+          </div>
+
+          <div id="styles" class="style-grid" aria-label="发型选择">
+            <button class="style-card active" type="button" data-style="法式纹理短发" data-tags="轻盈层次,蓬松顶部,低维护" data-match="适合大多数脸型，能修饰额头和顶部轮廓。">
+              <span class="hair-visual crop-texture"></span>
+              <strong>法式纹理短发</strong>
+              <small>自然、年轻、易打理</small>
+            </button>
+            <button class="style-card" type="button" data-style="低渐变油头" data-tags="干净边缘,商务感,强轮廓" data-match="适合发量中等到偏多、想要利落形象的客人。">
+              <span class="hair-visual low-fade"></span>
+              <strong>低渐变油头</strong>
+              <small>精致、正式、轮廓清晰</small>
+            </button>
+            <button class="style-card" type="button" data-style="韩式逗号刘海" data-tags="柔和刘海,修饰脸长,清爽层次" data-match="适合想保留刘海、风格更柔和的客人。">
+              <span class="hair-visual comma"></span>
+              <strong>韩式逗号刘海</strong>
+              <small>柔和、亲和、显年轻</small>
+            </button>
+            <button class="style-card" type="button" data-style="美式寸头渐变" data-tags="超低维护,头型突出,硬朗" data-match="适合发质粗硬、想要清爽利落的客人。">
+              <span class="hair-visual buzz"></span>
+              <strong>美式寸头渐变</strong>
+              <small>清爽、硬朗、省时间</small>
+            </button>
+          </div>
+
+          <div class="angle-tabs" aria-label="生成角度切换">
+            <button class="angle-tab active" type="button" data-target-angle="front">正面</button>
+            <button class="angle-tab" type="button" data-target-angle="side">侧面</button>
+            <button class="angle-tab" type="button" data-target-angle="back">后侧</button>
+          </div>
+
+          <div class="result-stage">
+            <div class="comparison">
+              <article class="photo-frame before">
+                <div class="empty-photo" data-main-preview>
+                  <span>上传照片后显示原图</span>
+                </div>
+                <footer>原始照片</footer>
+              </article>
+              <article class="photo-frame after">
+                <div id="generated-photo" class="generated-photo">
+                  <span>上传照片后生成换发参考</span>
+                  <img id="generated-image" alt="新发型参考预览" />
+                  <div id="hair-overlay" class="hair-overlay crop-texture"></div>
+                </div>
+                <footer id="result-caption">新发型参考</footer>
+              </article>
+            </div>
+
+            <aside class="result-panel">
+              <div>
+                <p class="eyebrow">Selected</p>
+                <h3 id="selected-style">法式纹理短发</h3>
+                <p id="match-text">适合大多数脸型，能修饰额头和顶部轮廓。</p>
+              </div>
+              <dl class="spec-list">
+                <div>
+                  <dt>照片角度</dt>
+                  <dd id="angle-status">等待上传</dd>
+                </div>
+                <div>
+                  <dt>发型标签</dt>
+                  <dd id="style-tags">轻盈层次, 蓬松顶部, 低维护</dd>
+                </div>
+                <div>
+                  <dt>生成重点</dt>
+                  <dd id="generation-focus">保留客户五官与脸部轮廓，只替换头发造型、长度、层次与边缘。</dd>
+                </div>
+              </dl>
+              <div class="adjust-panel" aria-label="发型位置微调">
+                <div class="mini-heading">发型位置微调</div>
+                <label>
+                  左右
+                  <input id="hair-x" type="range" min="-24" max="24" value="0" />
+                </label>
+                <label>
+                  高低
+                  <input id="hair-y" type="range" min="-24" max="28" value="0" />
+                </label>
+                <label>
+                  大小
+                  <input id="hair-scale" type="range" min="78" max="128" value="100" />
+                </label>
+              </div>
+              <div class="action-stack">
+                <button id="generate-button" class="primary-button full-width" type="button">生成换发参考</button>
+                <button id="download-button" class="secondary-button full-width" type="button">下载参考图</button>
+                <button id="copy-prompt-button" class="ghost-button full-width" type="button">复制 AI 提示词</button>
+              </div>
+              <details class="ai-brief">
+                <summary>真实 AI 接入提示词</summary>
+                <textarea id="ai-prompt" rows="8" readonly></textarea>
+              </details>
+            </aside>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
