@@ -41,3 +41,27 @@ GEMINI_API_KEY=你的_gemini_api_key GEMINI_MODEL=gemini-2.5-flash-image python3
 - 提供 HEIC 转换接口：`POST /api/convert-image`
 
 这个服务只跑在本机，用于 demo。后续部署到 Cloudflare 时，可以把同样的生成逻辑迁移到 Cloudflare Pages Function 或 Worker。
+
+## Cloudflare Pages 部署
+
+项目已经包含 Cloudflare Pages Functions：
+
+- `functions/api/generate-hairstyle.js`：线上 Gemini 图片生成接口。
+- `functions/api/convert-image.js`：线上 HEIC 提示接口。Cloudflare 没有 macOS `sips`，线上请上传 JPG、PNG 或 WebP。
+
+Cloudflare Pages 需要配置环境变量：
+
+```text
+GEMINI_API_KEY=你的 Gemini API Key
+GEMINI_MODEL=gemini-3.1-flash-image
+```
+
+如果模型权限不同，可以把 `GEMINI_MODEL` 改成你的 Gemini 图片模型。
+
+推荐部署方式：
+
+1. 把项目推到 GitHub。
+2. 在 Cloudflare Dashboard 创建 Pages 项目并连接这个仓库。
+3. Build command 留空或使用 `npm run build`。
+4. Build output directory 填 `.`。
+5. 在 Pages 的环境变量里添加 `GEMINI_API_KEY` 和可选的 `GEMINI_MODEL`。

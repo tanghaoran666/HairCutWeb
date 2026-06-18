@@ -1,5 +1,8 @@
 .env
 .env.*
 generated/
+dist/
 *.log
 __pycache__/
+.wrangler/
+.DS_Store

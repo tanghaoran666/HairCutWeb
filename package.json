@@ -5,6 +5,6 @@
   "description": "A static barbershop hairstyle consultation reference website.",
   "scripts": {
     "start": "python3 server.py",
-    "build": "echo Static site: no build step required"
+    "build": "node scripts/build-static.mjs"
   }
 }
